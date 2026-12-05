@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-05
+
+### Changed
+
+- Align MaksIT.Core.UI Version with Desktop; bump both packages after multi-csproj version fix.
+
+
 ## [0.1.2] - 2026-12-05
 
 ### Changed
@@ -32,4 +39,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **MaksIT.Core.Desktop:** crash-report text and log files, What's New markdown parsing, and screenshot-tour command-line flags (`--screenshots`, `--views`, `--settle-ms`).
 - **MaksIT.Core.UI:** Avalonia windows for About, What's New, logs, and the crash dialog, plus screenshot capture. Depends on MaksIT.Core.Desktop at the same version.
 - Release uses RepoUtils: pack and push each library, then attach both packages to the GitHub release.
+
 
