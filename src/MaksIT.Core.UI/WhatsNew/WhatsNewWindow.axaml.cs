@@ -10,7 +10,10 @@ public partial class WhatsNewWindow : Window {
     InitializeComponent();
   }
 
-  public static async Task ShowIfNeededAsync(
+  /// <summary>
+  /// Opens What's New non-modally and returns immediately (does not wait for Close).
+  /// </summary>
+  public static Task ShowIfNeededAsync(
     Window owner,
     string markdown,
     string currentVersion,
@@ -21,24 +24,38 @@ public partial class WhatsNewWindow : Window {
     ArgumentNullException.ThrowIfNull(remember);
 
     if (string.IsNullOrWhiteSpace(currentVersion))
-      return;
+      return Task.CompletedTask;
 
     if (!settingsExisted) {
       remember(currentVersion);
 
-      return;
+      return Task.CompletedTask;
     }
 
     var notes = ReleaseNotes.AddedSince(markdown, seenVersion, currentVersion);
 
     if (notes.Count == 0)
-      return;
+      return Task.CompletedTask;
 
-    if (await ShowAsync(owner, notes))
-      remember(currentVersion);
+    var model = new WhatsNewViewModel(notes);
+    var window = new WhatsNewWindow {
+      DataContext = model,
+      Icon = owner.Icon,
+      WindowStartupLocation = WindowStartupLocation.CenterOwner
+    };
+    window.Closed += (_, _) => {
+      if (model.DoNotShowAgain)
+        remember(currentVersion);
+    };
+    window.Show(owner);
+
+    return Task.CompletedTask;
   }
 
-  public static async Task<bool> ShowAsync(Window owner, IReadOnlyList<ReleaseNote> notes) {
+  /// <summary>
+  /// Opens What's New non-modally. The returned task completes when the window closes.
+  /// </summary>
+  public static Task<bool> ShowAsync(Window owner, IReadOnlyList<ReleaseNote> notes) {
     ArgumentNullException.ThrowIfNull(owner);
     var model = new WhatsNewViewModel(notes);
     var window = new WhatsNewWindow {
@@ -46,9 +63,11 @@ public partial class WhatsNewWindow : Window {
       Icon = owner.Icon,
       WindowStartupLocation = WindowStartupLocation.CenterOwner
     };
-    await window.ShowDialog(owner);
+    var done = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+    window.Closed += (_, _) => done.TrySetResult(model.DoNotShowAgain);
+    window.Show(owner);
 
-    return model.DoNotShowAgain;
+    return done.Task;
   }
 
   private void OnCloseClick(object? sender, RoutedEventArgs e) =>

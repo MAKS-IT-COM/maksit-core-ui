@@ -1,7 +1,11 @@
 # MaksIT.Core desktop UI
 
-![Line Coverage](https://img.shields.io/badge/Line%20Coverage-36.7%25-yellow)
-![Branch Coverage](https://img.shields.io/badge/Branch%20Coverage-38.1%25-yellow)
+[![NuGet](https://img.shields.io/nuget/v/MaksIT.Core.Desktop)](https://www.nuget.org/packages/MaksIT.Core.Desktop)
+[![NuGet](https://img.shields.io/nuget/v/MaksIT.Core.UI)](https://www.nuget.org/packages/MaksIT.Core.UI)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue)](LICENSE.md)
+
+![Line Coverage](https://img.shields.io/badge/Line%20Coverage-36.2%25-yellow)
+![Branch Coverage](https://img.shields.io/badge/Branch%20Coverage-38.3%25-yellow)
 ![Method Coverage](https://img.shields.io/badge/Method%20Coverage-52.3%25-yellowgreen)
 
 Shared .NET 10 libraries for MaksIT desktop apps. Install from NuGet. Do not reference this folder from another repository.
