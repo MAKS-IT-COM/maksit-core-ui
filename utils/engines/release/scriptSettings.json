@@ -2,8 +2,23 @@
   "$schema": "https://json-schema.org/draft-07/schema",
   "title": "Release Package Script Settings",
   "description": "Invoke-ReleasePackage.ps1 plugin settings. Place ReleasePublishGuard before GitHub. Publish plugins omit per-plugin branches. Semver comes from DotNetReleaseVersion (projectFiles). DotNetPack packs the first projectFiles entry only, so each library is packed for GitHub assets; nuget.org publish is GHA Trusted Publishing (no DotNetNuGet).",
-  "repoUtilsSecretsShared": "RepoUtilsSecretsShared",
-  "repoUtilsSecrets": "RepoUtilsSecrets",
+  "secretProviders": {
+    "secretScope": {
+      "organization": "MAKS-IT-COM",
+      "sharedApplication": "Shared",
+      "application": "maksit-core-ui"
+    },
+    "providers": {
+      "Vault": {
+        "url": "http://172.16.0.14",
+        "apiKeyEnv": "MAKSIT_VAULT"
+      },
+      "EnvVars": {
+        "sharedEnv": "RepoUtilsSecretsShared",
+        "overlayEnv": "RepoUtilsSecrets"
+      }
+    }
+  },
   "plugins": [
     {
       "name": "DotNetReleaseVersion",
@@ -83,6 +98,7 @@
       "name": "GitHub",
       "stageLabel": "release",
       "enabled": true,
+      "secretProvider": "EnvVars",
       "githubSecret": "GitClone",
       "repository": "https://github.com/MAKS-IT-COM/maksit-core-ui",
       "releaseNotesFile": "..\\..\\..\\CHANGELOG.md",
@@ -101,6 +117,5 @@
     }
   ]
 }
-
 
 
