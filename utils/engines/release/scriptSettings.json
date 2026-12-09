@@ -25,8 +25,7 @@
       "stageLabel": "build",
       "enabled": true,
       "projectFiles": [
-        "..\\..\\..\\src\\MaksIT.Core.Desktop\\MaksIT.Core.Desktop.csproj",
-        "..\\..\\..\\src\\MaksIT.Core.UI\\MaksIT.Core.UI.csproj"
+        "..\\..\\..\\src\\MaksIT.Core.Desktop\\MaksIT.Core.Desktop.csproj"
       ]
     },
     {
@@ -117,5 +116,4 @@
     }
   ]
 }
-
 
