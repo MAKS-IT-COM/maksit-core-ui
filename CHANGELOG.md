@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.7] - 2026-12-13
+
+### Changed
+
+- Republish Core.UI/Desktop after Core 1.6.19; restore nuget.org package visibility for the 0.1.x line.
+
+
 ## [0.1.6] - 2026-12-09
 
 ### Changed
@@ -60,6 +67,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **MaksIT.Core.Desktop:** crash-report text and log files, What's New markdown parsing, and screenshot-tour command-line flags (`--screenshots`, `--views`, `--settle-ms`).
 - **MaksIT.Core.UI:** Avalonia windows for About, What's New, logs, and the crash dialog, plus screenshot capture. Depends on MaksIT.Core.Desktop at the same version.
 - Release uses RepoUtils: pack and push each library, then attach both packages to the GitHub release.
+
 
 
 
