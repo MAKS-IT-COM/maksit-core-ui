@@ -22,8 +22,15 @@ jobs:
 
       - name: Pack
         run: |
-          dotnet pack src/MaksIT.Core.Desktop/MaksIT.Core.Desktop.csproj -c Release -o artifacts
-          dotnet pack src/MaksIT.Core.UI/MaksIT.Core.UI.csproj -c Release -o artifacts
+          VER=$(sed -n 's/.*<Version>\([^<]*\)<\/Version>.*/\1/p' src/MaksIT.Core.Desktop/MaksIT.Core.Desktop.csproj | head -1)
+          if [ -z "$VER" ]; then
+            echo "Could not read Version from MaksIT.Core.Desktop.csproj" >&2
+            exit 1
+          fi
+          echo "Packing version $VER"
+          dotnet pack src/MaksIT.Core.Desktop/MaksIT.Core.Desktop.csproj -c Release -o artifacts -p:Version="$VER"
+          # Core.UI has no Version carrier; stamp the Desktop release version so Trusted Publishing matches feedPackages.
+          dotnet pack src/MaksIT.Core.UI/MaksIT.Core.UI.csproj -c Release -o artifacts -p:Version="$VER"
 
       - name: NuGet login (OIDC)
         id: login

@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.8] - 2026-12-13
+
+### Changed
+
+- Stamp Core.UI pack version from Desktop in GHA so MaksIT.Core.UI publishes on the 0.1.x line with Core.Desktop.
+
+
 ## [0.1.7] - 2026-12-13
 
 ### Changed
@@ -67,6 +74,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **MaksIT.Core.Desktop:** crash-report text and log files, What's New markdown parsing, and screenshot-tour command-line flags (`--screenshots`, `--views`, `--settle-ms`).
 - **MaksIT.Core.UI:** Avalonia windows for About, What's New, logs, and the crash dialog, plus screenshot capture. Depends on MaksIT.Core.Desktop at the same version.
 - Release uses RepoUtils: pack and push each library, then attach both packages to the GitHub release.
+
 
 
 
